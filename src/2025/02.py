@@ -1,6 +1,6 @@
 import re
 
-from utils.api import get_input, get_test_input
+from ..utils.api import get_input, get_test_input
 
 input_str = get_input(2025, 2)
 test_input_str = get_test_input(2025, 2)

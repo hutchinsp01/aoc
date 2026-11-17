@@ -163,6 +163,28 @@ class Grid:
 
         return int(string, base=3)
 
+    def get_adjacent_points(self, point: Point, include_diagonals=False) -> list[Point]:
+        """Get adjacent points to this point"""
+        adjacent_points = []
+        directions = [
+            Point(1, 0),
+            Point(-1, 0),
+            Point(0, 1),
+            Point(0, -1),
+        ]
+        if include_diagonals:
+            directions += [
+            Point(1, 1),
+            Point(1, -1),
+            Point(-1, 1),
+            Point(-1, -1),
+            ]
+        for direction in directions:
+            adjacent_point = point + direction
+            if self.valid_location(adjacent_point):
+                adjacent_points.append(adjacent_point)
+        return adjacent_points
+
     def value_at_point(self, point: Point):
         """The value at this point"""
         return self._array[point.y][point.x]

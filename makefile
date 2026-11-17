@@ -10,7 +10,11 @@ setup:
 	@make help
 
 new: 
-	@python src/utils/new_file.py
+	@python src/utils/new_file.py $(filter-out $@,$(MAKECMDGOALS))
 
 readme:
 	@python src/utils/build_md.py
+
+# Prevent make from interpreting year/day arguments as targets
+%:
+	@:

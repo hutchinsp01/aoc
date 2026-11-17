@@ -1,8 +1,8 @@
 import itertools
 import re
 
-from utils.api import get_input, get_test_input
-from utils.common import (
+from ..utils.api import get_input, get_test_input
+from ..utils.common import (
     Grid,
     Point,
     VectorDicts,
