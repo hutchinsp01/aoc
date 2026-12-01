@@ -24,7 +24,8 @@ The `get_input` function takes a day and returns the content of the input for th
 
 ## Running a new solution
 
-From the main directory, run `python src/<DAY>.py`.
+From the main directory, run `make run <YEAR> <DAY>`, e.g. `make run 2026 1`.
+This runs `uv run python -m src.2026.01`, which tries the solution on `inputs/2026/01.test` first and then on your real input.
 
 ## Pretty README
 `make readme` creates a cool `README.md` file with a list of the solutions in the source directory, with working links. Note that this original readme will be overwritten.
@@ -32,7 +33,7 @@ If you want to use this, please edit `src/utils/build_md.py` with the correct re
 Also, the `parse` method could be extended to display what you want for each solution. For instance, by uncommenting line 8, and renaming your files like `DAY_Cool_Problem_name.py`, you will get a list entry like `DAY. Cool Problem name`.
 
 ## Solving other years
-This repo can be used to setup past years aswell, the only downside is that you need to change the `YEAR = 2022` variable on `src/utils/api.py`.
+Every year lives in its own `src/<YEAR>/` folder. Pass the year to make, e.g. `make new 2026` or `make run 2026 1`. Without a year, `make new` uses the default set in `src/utils/new_file.py`.
 
 --- 
 If you found this useful please leave a star, or even better get in touch! Happy coding :christmas_tree:
