@@ -74,7 +74,7 @@ with open(path, "w") as f:
 
 test_path = f"inputs/{year}/{day:02d}.test"
 test_dir = Path(f"inputs/{year}")
-test_dir.mkdir(exist_ok=True)
+test_dir.mkdir(parents=True, exist_ok=True)
 with open(test_path, "w") as f:
     f.write("")
 

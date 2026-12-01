@@ -1,4 +1,5 @@
-from os.path import exists
+from os import makedirs
+from os.path import dirname, exists
 
 import requests
 
@@ -11,11 +12,11 @@ def get_session_id(filename):
 def get_url(year, day):
     return f"https://adventofcode.com/{year}/day/{day}/input"
 
-
+YEAR = 2026
 SESSION_ID_FILE = "session.cookie"
 SESSION = get_session_id(SESSION_ID_FILE)
 HEADERS = {
-    "User-Agent": "github.com/hutchinsp01/aoc-2025/"
+    "User-Agent": "github.com/hutchinsp01/aoc/"
 }
 COOKIES = {"session": SESSION}
 
@@ -30,6 +31,7 @@ def get_input(year, day):
             raise RuntimeError(
                 f"Request failed\n\tstatus code: {response.status_code}\n\tmessage: {response.content}"
             )
+        makedirs(dirname(path), exist_ok=True)
         with open(path, "w") as f:
             f.write(response.text[:-1])
 
