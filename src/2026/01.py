@@ -1,44 +1,12 @@
-import itertools
-import re
-
-from ..utils.api import get_input, get_test_input
-from ..utils.common import (
-    Grid,
-    Point,
-    VectorDicts,
-    Vectors,
-    binary_search,
-    get_factors,
-    to_base_n,
-)
-
-input_str = get_input(2026, 1)
-test_input_str = get_test_input(2026, 1)
+from ..utils.runner import run
+import math
+from collections import Counter
 
 
 def part_a(input_str):
-    lines = input_str.splitlines()
-    num = 0
-
-    for line in lines:
-        continue
-
-    return num
-
+    return math.prod(int(x[0]) for x in Counter(input_str.splitlines()).most_common()[:3])
 
 def part_b(input_str):
-    lines = input_str.splitlines()
-    num = 0
+    return math.prod(int(x[0]) for x in Counter(input_str.splitlines()).most_common()[-3:])
 
-    for line in lines:
-        continue
-
-    return num
-
-
-print("## TEST ##")
-print(part_a(test_input_str))
-print(part_b(test_input_str))
-print("## REAL ##")
-print(part_a(input_str))
-print(part_b(input_str))
+run(2026, 1, part_a, part_b)

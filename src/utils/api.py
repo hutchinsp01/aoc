@@ -1,5 +1,5 @@
 from os import makedirs
-from os.path import dirname, exists
+from os.path import dirname, exists, getsize
 
 import requests
 
@@ -41,10 +41,9 @@ def get_input(year, day):
 def get_test_input(year, day):
     path = f"inputs/{year}/{day:02d}.test"
 
-    if not exists(path):
-        raise RuntimeError(
-            f"Please create a test input file at {path} for day {day:02d}"
-        )
+    if not exists(path) or getsize(path) == 0:
+        print(f"WARNING: {path} is missing or empty, skipping the test run")
+        return None
 
     with open(path, "r") as f:
         return f.read()

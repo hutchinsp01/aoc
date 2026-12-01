@@ -19,7 +19,6 @@ day = int(sys.argv[2]) if len(sys.argv) > 2 else get_next_day(year)
 DEFAULT_FILE = f"""import itertools
 import re
 
-from ..utils.api import get_input, get_test_input
 from ..utils.common import (
     Grid,
     Point,
@@ -29,9 +28,7 @@ from ..utils.common import (
     get_factors,
     to_base_n,
 )
-
-input_str = get_input({year}, {day})
-test_input_str = get_test_input({year}, {day})
+from ..utils.runner import run
 
 
 def part_a(input_str):
@@ -54,13 +51,12 @@ def part_b(input_str):
     return num
 
 
-print("## TEST ##")
-print(part_a(test_input_str))
-print(part_b(test_input_str))
-print("## REAL ##")
-print(part_a(input_str))
-print(part_b(input_str))
+run({year}, {day}, part_a, part_b)
 """
+
+path = f"src/{year}/{day:02d}.py"
+if Path(path).exists():
+    sys.exit(f"{path} already exists, not overwriting it")
 
 # Create year directory if it doesn't exist
 year_dir = Path(f"src/{year}")
@@ -68,14 +64,12 @@ year_dir.mkdir(exist_ok=True)
 if not (year_dir / "__init__.py").exists():
     (year_dir / "__init__.py").touch()
 
-path = f"src/{year}/{day:02d}.py"
 with open(path, "w") as f:
     f.write(DEFAULT_FILE)
 
 test_path = f"inputs/{year}/{day:02d}.test"
 test_dir = Path(f"inputs/{year}")
 test_dir.mkdir(parents=True, exist_ok=True)
-with open(test_path, "w") as f:
-    f.write("")
+Path(test_path).touch()  # keeps any example already pasted in
 
 print(f"Enter your solution in {path}")

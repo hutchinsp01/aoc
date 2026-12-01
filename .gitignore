@@ -4,3 +4,4 @@ inputs/
 .DS_Store
 .python-version
 session.cookie
+__pycache__/

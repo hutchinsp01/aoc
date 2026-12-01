@@ -2,7 +2,6 @@ import itertools
 import re
 from pydantic import BaseModel
 
-from ..utils.api import get_input, get_test_input
 from ..utils.common import (
     Grid,
     Point,
@@ -12,9 +11,7 @@ from ..utils.common import (
     get_factors,
     to_base_n,
 )
-
-input_str = get_input(2025, 12)
-test_input_str = get_test_input(2025, 12)
+from ..utils.runner import run
 
 
 class Tree(BaseModel):
@@ -71,9 +68,4 @@ def part_b(input_str):
     return num
 
 
-print("## TEST ##")
-print(part_a(test_input_str))
-print(part_b(test_input_str))
-print("## REAL ##")
-print(part_a(input_str))
-print(part_b(input_str))
+run(2025, 12, part_a, part_b)

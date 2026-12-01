@@ -1,7 +1,4 @@
-from ..utils.api import get_input, get_test_input
-
-input_str = get_input(2025, 3)
-test_input_str = get_test_input(2025, 3)
+from ..utils.runner import run
 
 
 def part_a(input_str):
@@ -40,9 +37,4 @@ def part_b(input_str):
     return num
 
 
-print("## TEST ##")
-print(part_a(test_input_str))
-print(part_b(test_input_str))
-print("## REAL ##")
-print(part_a(input_str))
-print(part_b(input_str))
+run(2025, 3, part_a, part_b)
